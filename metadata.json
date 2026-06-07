@@ -1,0 +1,5 @@
+{
+  "name": "Pro Audio Studio",
+  "description": "High-fidelity audio recorder with built-in EQ, reverb, and noise suppression for vocals and guitar.",
+  "requestFramePermissions": ["microphone"]
+}

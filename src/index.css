@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Libre Baskerville", serif;
+  --font-mono: "Space Mono", monospace;
+  
+  --color-wood-dark: #1a120b;
+  --color-wood-medium: #3c2a21;
+  --color-brass: #d4af37;
+  --color-amber-glow: #ffbf00;
+}
+
+@layer base {
+  body {
+    @apply bg-wood-dark text-stone-200;
+  }
+}
+
+.vintage-panel {
+  background: 
+    linear-gradient(145deg, #2a1e17, #1a120b),
+    url("https://www.transparenttextures.com/patterns/carbon-fibre.png");
+  background-blend-mode: overlay;
+  box-shadow: 
+    inset 0 1px 0 rgba(255,255,255,0.05),
+    0 10px 30px rgba(0,0,0,0.5);
+  position: relative;
+}
+
+.vintage-panel::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("https://www.transparenttextures.com/patterns/stardust.png");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.rack-unit {
+  background: linear-gradient(to bottom, #333, #1a1a1a);
+  border-top: 1px solid #444;
+  border-bottom: 3px solid #000;
+  border-left: 2px solid #222;
+  border-right: 2px solid #222;
+  position: relative;
+}
+
+.rack-unit::before, .rack-unit::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  background: linear-gradient(to right, #111, #222, #111);
+  border-left: 1px solid #333;
+  border-right: 1px solid #333;
+}
+
+.rack-unit::before { left: 0; }
+.rack-unit::after { right: 0; }
+
+.rack-screw {
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle at 35% 35%, #888, #222);
+  border-radius: 50%;
+  box-shadow: 1px 1px 3px rgba(0,0,0,0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rack-screw::after {
+  content: '';
+  width: 8px;
+  height: 2px;
+  background: rgba(0,0,0,0.4);
+  transform: rotate(45deg);
+}
+
+.lcd-screen {
+  background: #0a0e0a;
+  border: 3px solid #1a1a1a;
+  box-shadow: 
+    inset 0 0 15px rgba(0,0,0,1),
+    0 1px 0 rgba(255,255,255,0.1);
+  font-family: 'Space Mono', monospace;
+  color: #00ff41;
+  text-shadow: 0 0 5px rgba(0,255,65,0.5);
+}
+
+.knob-base {
+  width: 48px;
+  height: 48px;
+  background: radial-gradient(circle at 50% 50%, #333, #111);
+  border-radius: 50%;
+  border: 2px solid #000;
+  box-shadow: 
+    0 4px 10px rgba(0,0,0,0.6),
+    inset 0 2px 3px rgba(255,255,255,0.1);
+  position: relative;
+}
+
+.knob-indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 20px;
+  background: #fff;
+  transform-origin: bottom center;
+  margin-top: -20px;
+  box-shadow: 0 0 5px rgba(255,255,255,0.5);
+}
+
+.embossed-label {
+  background: #1a1a1a;
+  color: #fff;
+  padding: 2px 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 2px;
+  box-shadow: 
+    inset 0 1px 3px rgba(0,0,0,1),
+    0 1px 0 rgba(255,255,255,0.1);
+  border: 1px solid #333;
+}
+
+.bakelite-red {
+  background: radial-gradient(circle at 30% 30%, #8b0000, #400);
+  border: 1px solid #200;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.bakelite-black {
+  background: radial-gradient(circle at 30% 30%, #333, #000);
+  border: 1px solid #111;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.analog-lamp {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.lamp-on {
+  box-shadow: 0 0 15px currentColor;
+}
+
+.brushed-metal {
+  background: linear-gradient(to right, #444 0%, #777 50%, #444 100%);
+  background-size: 200% 100%;
+  animation: shimmer 10s infinite linear;
+}
+
+@keyframes shimmer {
+  from { background-position: 0% 0%; }
+  to { background-position: 200% 0%; }
+}
+
+.brass-border {
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.amber-text-glow {
+  text-shadow: 0 0 10px rgba(255, 191, 0, 0.5);
+}
